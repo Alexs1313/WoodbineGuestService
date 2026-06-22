@@ -34,7 +34,7 @@ function TabContent() {
     case 'TransportTab':
       return <TaxiBookingScreen />;
     default:
-      return <GuestServicesScreen />;
+      return <HomeScreen />;
   }
 }
 

@@ -11,7 +11,7 @@ import {useSafeAreaInsets} from 'react-native-safe-area-context';
 
 import {LoaderSwingProgress} from '../components/nav/LoaderSwingProgress';
 import {APP_DISPLAY_NAME, APP_TAGLINE} from '../constants/brand';
-import {colors, fonts, layout, radius} from '../constants/theme';
+import {colors, fonts, layout} from '../constants/theme';
 import {icons} from '../data/assets';
 import {useAdaptive} from '../hooks/useAdaptive';
 
@@ -46,7 +46,6 @@ export function LoaderScreen({onComplete}: LoaderScreenProps) {
         source={icons.loaderBg}
         style={styles.LoaderScreenBackground}
         resizeMode="cover">
-        <View style={styles.LoaderScreenOverlayVeil} />
         <View
           style={[
             styles.LoaderScreenContent,
@@ -56,18 +55,6 @@ export function LoaderScreen({onComplete}: LoaderScreenProps) {
             {APP_DISPLAY_NAME}
           </Text>
           <Text style={styles.LoaderScreenTaglineFiligree}>{APP_TAGLINE}</Text>
-
-          <Image
-            source={icons.loaderLogo}
-            style={[
-              styles.LoaderScreenLogoSigil,
-              {
-                width: adaptive.logoSize,
-                height: adaptive.logoSize,
-              },
-            ]}
-            resizeMode="contain"
-          />
         </View>
 
         <View
@@ -75,6 +62,11 @@ export function LoaderScreen({onComplete}: LoaderScreenProps) {
             styles.LoaderScreenFooter,
             {paddingBottom: insets.bottom + adaptive.verticalScale(36)},
           ]}>
+          <Image
+            source={icons.loaderLogo}
+            resizeMode="contain"
+            style={{bottom: 90}}
+          />
           <LoaderSwingProgress />
         </View>
       </ImageBackground>
@@ -121,13 +113,6 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
 
-  LoaderScreenLogoSigil: {
-    borderRadius: radius.logo,
-    shadowColor: colors.white,
-    shadowOffset: {width: 0, height: 0},
-    shadowOpacity: 0.35,
-    shadowRadius: 18,
-  },
   LoaderScreenFooter: {
     alignItems: 'center',
     paddingHorizontal: layout.screenPadding,

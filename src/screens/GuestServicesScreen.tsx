@@ -1,11 +1,5 @@
 import React from 'react';
-import {
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
-} from 'react-native';
+import {Pressable, ScrollView, StyleSheet, Text, View} from 'react-native';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 
 import {DoNotDisturbRow} from '../components/services/DoNotDisturbRow';
@@ -40,22 +34,9 @@ export function GuestServicesScreen() {
           </Text>
         </View>
 
-        <DoNotDisturbRow
-          enabled={doNotDisturb}
-          onToggle={toggleDoNotDisturb}
-        />
+        <DoNotDisturbRow enabled={doNotDisturb} onToggle={toggleDoNotDisturb} />
 
-        <View style={styles.GuestServicesScreenEmergencyLintel}>
-          <Pressable
-            style={({pressed}) => [
-              styles.GuestServicesScreenEmergencyPortico,
-              pressed && styles.GuestServicesScreenPressedDim,
-            ]}>
-            <Text style={styles.GuestServicesScreenEmergencyFiligree}>
-              Emergency Concierge
-            </Text>
-          </Pressable>
-        </View>
+        <View style={styles.GuestServicesScreenEmergencyLintel}></View>
 
         <Text style={styles.GuestServicesScreenSectionFiligree}>
           Request Services

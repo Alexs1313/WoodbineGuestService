@@ -28,7 +28,7 @@ const NavigationContext = createContext<NavigationContextValue | null>(null);
 
 export function NavigationProvider({children}: {children: React.ReactNode}) {
   const [phase, setPhase] = useState<AppPhase>('Loader');
-  const [activeTab, setActiveTab] = useState<GuestTab>('ServicesTab');
+  const [activeTab, setActiveTab] = useState<GuestTab>('HomeTab');
   const [overlay, setOverlay] = useState<GuestOverlay>({type: 'none'});
 
   const finishLoader = useCallback(() => {
