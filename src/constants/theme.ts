@@ -6,8 +6,8 @@ export const DESIGN_WIDTH = 393;
 export const DESIGN_HEIGHT = 852;
 
 export const colors = {
-  background: '#141414',
-  backgroundEnd: '#1f1f1f',
+  background: 'rgb(23, 1, 1)',
+  backgroundEnd: 'rgb(15, 12, 12)',
   surface: '#242424',
   surfaceRaised: '#2e2e2e',
   red: '#d42b2b',

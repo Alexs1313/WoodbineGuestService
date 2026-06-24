@@ -1,4 +1,4 @@
-package com.wubineguestservice
+package com.woobineguest.stay
 
 import android.app.Application
 import com.facebook.react.PackageList

@@ -1,6 +1,6 @@
 workflows:
   ios-workflow:
-    name: 'Wubine Guest Service'
+    name: 'Woobine Guest Stay'
     max_build_duration: 120
     instance_type: mac_mini_m2
     integrations:
