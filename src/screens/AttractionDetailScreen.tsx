@@ -48,7 +48,7 @@ export function AttractionDetailScreen({
       <ScrollView
         contentContainerStyle={[
           styles.AttractionDetailScreenScrollContent,
-          {paddingBottom: insets.bottom + 24},
+          {paddingBottom: insets.bottom + 94},
         ]}
         showsVerticalScrollIndicator={false}>
         <EventDetailHeader />

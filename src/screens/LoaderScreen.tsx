@@ -43,9 +43,10 @@ export function LoaderScreen({onComplete}: LoaderScreenProps) {
   return (
     <View style={styles.LoaderScreenFacetChassis}>
       <ImageBackground
-        source={icons.loaderBg}
+        source={require('../assets/guest-service-onboard-bg3.png')}
         style={styles.LoaderScreenBackground}
-        resizeMode="cover">
+        resizeMode="cover"
+        blurRadius={1}>
         <View
           style={[
             styles.LoaderScreenContent,
@@ -65,7 +66,7 @@ export function LoaderScreen({onComplete}: LoaderScreenProps) {
           <Image
             source={icons.loaderLogo}
             resizeMode="contain"
-            style={{bottom: 90}}
+            style={{bottom: 90, width: 220, height: 220, borderRadius: 50}}
           />
           <LoaderSwingProgress />
         </View>

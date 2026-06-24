@@ -1,4 +1,4 @@
-package com.woodbineguestservice
+package com.wubineguestservice
 
 import com.facebook.react.ReactActivity
 import com.facebook.react.ReactActivityDelegate

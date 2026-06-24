@@ -5,18 +5,25 @@ import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {CartItemCard} from '../components/menu/CartItemCard';
 import {EventDetailHeader} from '../components/events/EventDetailHeader';
 import {useMenu} from '../context/MenuContext';
+import {useAppNavigation} from '../navigation/NavigationContext';
 import {colors, fonts, layout} from '../constants/theme';
 
 export function CartScreen() {
   const insets = useSafeAreaInsets();
+  const {goBack} = useAppNavigation();
   const {cart, incrementCartItem, decrementCartItem, clearCart} = useMenu();
+
+  const handleOrder = () => {
+    clearCart();
+    goBack();
+  };
 
   return (
     <View style={styles.CartScreenFacetChassis}>
       <ScrollView
         contentContainerStyle={[
           styles.CartScreenScrollContent,
-          {paddingBottom: insets.bottom + 24},
+          {paddingBottom: insets.bottom + 94},
         ]}
         showsVerticalScrollIndicator={false}>
         <EventDetailHeader />
@@ -37,7 +44,7 @@ export function CartScreen() {
 
         {cart.length > 0 ? (
           <Pressable
-            onPress={clearCart}
+            onPress={handleOrder}
             style={({pressed}) => [
               styles.CartScreenOrderPortico,
               pressed && styles.CartScreenPressedDim,

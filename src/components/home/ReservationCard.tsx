@@ -27,14 +27,16 @@ export function ReservationCard({reservation}: ReservationCardProps) {
     <View style={styles.ReservationCardFacetChassis}>
       <View style={styles.ReservationCardImageEnclave}>
         <Image
-          source={reservation.image}
+          source={require('../../assets/guest-service-onboard-bg3.png')}
           style={styles.ReservationCardImageSigil}
           resizeMode="cover"
         />
       </View>
 
       <View style={styles.ReservationCardBodyEnclave}>
-        <Text style={styles.ReservationCardSectionFiligree}>Your Reservation</Text>
+        <Text style={styles.ReservationCardSectionFiligree}>
+          Your Reservation
+        </Text>
 
         <View style={styles.ReservationCardGridLintel}>
           <ReservationField

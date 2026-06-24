@@ -28,7 +28,7 @@ export function MenuCategoryScreen({categoryId}: MenuCategoryScreenProps) {
       <ScrollView
         contentContainerStyle={[
           styles.MenuCategoryScreenScrollContent,
-          {paddingBottom: insets.bottom + 16},
+          {paddingBottom: insets.bottom + 94},
         ]}
         showsVerticalScrollIndicator={false}>
         <EventDetailHeader />

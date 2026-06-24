@@ -1,4 +1,4 @@
-package com.woodbineguestservice
+package com.wubineguestservice
 
 import android.app.Application
 import com.facebook.react.PackageList

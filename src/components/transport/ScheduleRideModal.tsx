@@ -1,13 +1,7 @@
 import React from 'react';
-import {
-  Modal,
-  Pressable,
-  StyleSheet,
-  Text,
-  TextInput,
-  View,
-} from 'react-native';
+import {Pressable, StyleSheet, Text, TextInput} from 'react-native';
 
+import {ModalScreen} from '../common/ModalScreen';
 import type {TaxiTier} from '../../data/taxi';
 import {colors, fonts, layout} from '../../constants/theme';
 
@@ -37,71 +31,53 @@ export function ScheduleRideModal({
   }
 
   return (
-    <Modal visible={visible} transparent animationType="fade">
-      <View style={styles.ScheduleRideModalOverlayFacetChassis}>
-        <View style={styles.ScheduleRideModalCardFacetChassis}>
-          <Text style={styles.ScheduleRideModalTitleFiligree}>
-            Schedule {tier.title} Ride
-          </Text>
+    <ModalScreen visible={visible}>
+      <Text style={styles.ScheduleRideModalTitleFiligree}>
+        Schedule {tier.title} Ride
+      </Text>
 
-          <Text style={styles.ScheduleRideModalFieldLabelFiligree}>Date</Text>
-          <TextInput
-            value={date}
-            onChangeText={onChangeDate}
-            placeholder="12/09/2026"
-            placeholderTextColor={colors.textMuted}
-            style={styles.ScheduleRideModalFieldInputFiligree}
-          />
+      <Text style={styles.ScheduleRideModalFieldLabelFiligree}>Date</Text>
+      <TextInput
+        value={date}
+        onChangeText={onChangeDate}
+        placeholder="12/09/2026"
+        placeholderTextColor={colors.textMuted}
+        style={styles.ScheduleRideModalFieldInputFiligree}
+      />
 
-          <Text style={styles.ScheduleRideModalFieldLabelFiligree}>
-            Pickup Time
-          </Text>
-          <TextInput
-            value={pickupTime}
-            onChangeText={onChangePickupTime}
-            placeholder="12:00"
-            placeholderTextColor={colors.textMuted}
-            style={styles.ScheduleRideModalFieldInputFiligree}
-          />
+      <Text style={styles.ScheduleRideModalFieldLabelFiligree}>Pickup Time</Text>
+      <TextInput
+        value={pickupTime}
+        onChangeText={onChangePickupTime}
+        placeholder="12:00"
+        placeholderTextColor={colors.textMuted}
+        style={styles.ScheduleRideModalFieldInputFiligree}
+      />
 
-          <Pressable
-            onPress={onConfirm}
-            style={({pressed}) => [
-              styles.ScheduleRideModalConfirmPortico,
-              pressed && styles.ScheduleRideModalPressedDim,
-            ]}>
-            <Text style={styles.ScheduleRideModalConfirmFiligree}>
-              Confirm Booking
-            </Text>
-          </Pressable>
+      <Pressable
+        onPress={onConfirm}
+        style={({pressed}) => [
+          styles.ScheduleRideModalConfirmPortico,
+          pressed && styles.ScheduleRideModalPressedDim,
+        ]}>
+        <Text style={styles.ScheduleRideModalConfirmFiligree}>
+          Confirm Booking
+        </Text>
+      </Pressable>
 
-          <Pressable
-            onPress={onCancel}
-            style={({pressed}) => [
-              styles.ScheduleRideModalCancelPortico,
-              pressed && styles.ScheduleRideModalPressedDim,
-            ]}>
-            <Text style={styles.ScheduleRideModalCancelFiligree}>Cancel</Text>
-          </Pressable>
-        </View>
-      </View>
-    </Modal>
+      <Pressable
+        onPress={onCancel}
+        style={({pressed}) => [
+          styles.ScheduleRideModalCancelPortico,
+          pressed && styles.ScheduleRideModalPressedDim,
+        ]}>
+        <Text style={styles.ScheduleRideModalCancelFiligree}>Cancel</Text>
+      </Pressable>
+    </ModalScreen>
   );
 }
 
 const styles = StyleSheet.create({
-  ScheduleRideModalOverlayFacetChassis: {
-    alignItems: 'center',
-    backgroundColor: colors.loaderOverlay,
-    flex: 1,
-    justifyContent: 'center',
-    paddingHorizontal: 24,
-  },
-  ScheduleRideModalCardFacetChassis: {
-    backgroundColor: colors.surface,
-    padding: 24,
-    width: '100%',
-  },
   ScheduleRideModalTitleFiligree: {
     color: colors.textPrimary,
     fontFamily: fonts.sansRegular,

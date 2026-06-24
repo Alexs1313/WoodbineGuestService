@@ -24,7 +24,7 @@ export function EventDetailScreen({eventId}: EventDetailScreenProps) {
       <ScrollView
         contentContainerStyle={[
           styles.EventDetailScreenScrollContent,
-          {paddingBottom: insets.bottom + 24},
+          {paddingBottom: insets.bottom + 94},
         ]}
         showsVerticalScrollIndicator={false}>
         <EventDetailHeader />

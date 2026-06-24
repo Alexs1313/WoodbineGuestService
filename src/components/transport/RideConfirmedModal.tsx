@@ -1,6 +1,7 @@
 import React from 'react';
-import {Image, Modal, Pressable, StyleSheet, Text, View} from 'react-native';
+import {Image, Pressable, StyleSheet, Text, View} from 'react-native';
 
+import {ModalScreen} from '../common/ModalScreen';
 import {transportImages} from '../../data/assets';
 import {colors, fonts, layout} from '../../constants/theme';
 
@@ -11,48 +12,32 @@ type RideConfirmedModalProps = {
 
 export function RideConfirmedModal({visible, onClose}: RideConfirmedModalProps) {
   return (
-    <Modal visible={visible} transparent animationType="fade">
-      <View style={styles.RideConfirmedModalOverlayFacetChassis}>
-        <View style={styles.RideConfirmedModalCardFacetChassis}>
-          <Text style={styles.RideConfirmedModalTitleFiligree}>
-            Your Ride has confirmed!
-          </Text>
+    <ModalScreen visible={visible}>
+      <Text style={styles.RideConfirmedModalTitleFiligree}>
+        Your Ride has confirmed!
+      </Text>
 
-          <View style={styles.RideConfirmedModalIconEnclave}>
-            <Image
-              source={transportImages.rideConfirmed}
-              style={styles.RideConfirmedModalIconSigil}
-              resizeMode="contain"
-            />
-          </View>
-
-          <Pressable
-            onPress={onClose}
-            style={({pressed}) => [
-              styles.RideConfirmedModalClosePortico,
-              pressed && styles.RideConfirmedModalPressedDim,
-            ]}>
-            <Text style={styles.RideConfirmedModalCloseFiligree}>Close</Text>
-          </Pressable>
-        </View>
+      <View style={styles.RideConfirmedModalIconEnclave}>
+        <Image
+          source={transportImages.rideConfirmed}
+          style={styles.RideConfirmedModalIconSigil}
+          resizeMode="contain"
+        />
       </View>
-    </Modal>
+
+      <Pressable
+        onPress={onClose}
+        style={({pressed}) => [
+          styles.RideConfirmedModalClosePortico,
+          pressed && styles.RideConfirmedModalPressedDim,
+        ]}>
+        <Text style={styles.RideConfirmedModalCloseFiligree}>Close</Text>
+      </Pressable>
+    </ModalScreen>
   );
 }
 
 const styles = StyleSheet.create({
-  RideConfirmedModalOverlayFacetChassis: {
-    alignItems: 'center',
-    backgroundColor: colors.loaderOverlay,
-    flex: 1,
-    justifyContent: 'center',
-    paddingHorizontal: 24,
-  },
-  RideConfirmedModalCardFacetChassis: {
-    backgroundColor: colors.surface,
-    padding: 24,
-    width: '100%',
-  },
   RideConfirmedModalTitleFiligree: {
     color: colors.textPrimary,
     fontFamily: fonts.sansRegular,
@@ -62,8 +47,8 @@ const styles = StyleSheet.create({
   },
   RideConfirmedModalIconEnclave: {
     alignItems: 'center',
-    marginTop: 17,
     marginBottom: 8,
+    marginTop: 17,
   },
   RideConfirmedModalIconSigil: {
     height: 80,
