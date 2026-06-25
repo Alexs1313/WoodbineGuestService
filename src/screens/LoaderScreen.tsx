@@ -65,7 +65,9 @@ export function LoaderScreen({onComplete}: LoaderScreenProps) {
           <Image
             source={icons.loaderLogo}
             resizeMode="contain"
-            style={{bottom: 90}}
+            style={{
+              bottom: 90,
+            }}
           />
           <LoaderSwingProgress />
         </View>
